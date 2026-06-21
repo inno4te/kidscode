@@ -1,0 +1,66 @@
+/* =================================================================
+   TEAM21 ACADEMY — LESSONS: ROBOTICS & IOT (Deep Edition)
+   ================================================================= */
+
+T21.lessons = T21.lessons || {};
+
+T21.lessons.robotics = {
+  title: 'Robotics & IoT', banner: 'robotics',
+  subtitle: 'Programme physical robots and smart devices with C and Python.',
+  steps: [
+    {
+      h: '🤖 Robots Obey Code!',
+      p: `Robots are machines that follow your code. We use <strong>C/Arduino</strong> for microcontrollers and <strong>Python/Raspberry Pi</strong> for higher-level control. Code flows in a simple pattern: <em>Read sensors → Make decision → Take action → Repeat</em>. This loop — called the "control loop" — is the heartbeat of every robot, from simple toys to Mars rovers.`,
+      code: '<span class="cm">// Arduino C — Blink an LED every second</span>\n\n<span class="kw">void</span> <span class="fn">setup</span>() {\n    <span class="fn">pinMode</span>(<span class="num">13</span>, OUTPUT);   <span class="cm">// set pin 13 as output</span>\n}\n\n<span class="kw">void</span> <span class="fn">loop</span>() {\n    <span class="fn">digitalWrite</span>(<span class="num">13</span>, HIGH);  <span class="cm">// LED ON</span>\n    <span class="fn">delay</span>(<span class="num">1000</span>);              <span class="cm">// wait 1 second</span>\n    <span class="fn">digitalWrite</span>(<span class="num">13</span>, LOW);   <span class="cm">// LED OFF</span>\n    <span class="fn">delay</span>(<span class="num">1000</span>);              <span class="cm">// wait 1 second</span>\n}  <span class="cm">// loop() runs forever!</span>',
+      fact: 'There are more industrial robots working in factories than people in many countries. The global robotics market will be worth $500 billion by 2030. Learning robotics NOW puts you at the frontier!',
+      history: 'arduino_2005',
+      quiz: { q: 'Which platform is best for beginner robotics projects?', opts: ['Raspberry Pi only','Arduino only','LEGO Mindstorms only','All are great for different needs!'], ans: 3 },
+      challenge: { t: 'SOS in Light!', d: 'Modify the blink code to send SOS in Morse code: S = 3 short blinks (200ms ON/OFF), O = 3 long blinks (600ms ON/OFF), S = 3 short blinks. 1 second pause between patterns.' },
+    },
+    {
+      h: '🔌 Digital vs Analog — How Computers Sense the World',
+      p: `Microcontrollers like Arduino read two kinds of signals: <strong>digital</strong> (only two states — HIGH/LOW, on/off, like a button pressed or not) and <strong>analog</strong> (a continuous range of values, like how bright a light is, or how far a knob is turned). Reading analog signals uses an Analog-to-Digital Converter (ADC) that translates the real-world continuous signal into a number your code can use, typically from 0 to 1023.`,
+      code: '<span class="cm">// Reading an analog light sensor</span>\n<span class="kw">void</span> <span class="fn">setup</span>() {\n    Serial.<span class="fn">begin</span>(<span class="num">9600</span>);\n}\n\n<span class="kw">void</span> <span class="fn">loop</span>() {\n    <span class="kw">int</span> lightLevel = <span class="fn">analogRead</span>(A0);  <span class="cm">// 0–1023</span>\n    Serial.<span class="fn">println</span>(lightLevel);\n\n    <span class="kw">if</span> (lightLevel < <span class="num">300</span>) {\n        Serial.<span class="fn">println</span>(<span class="str">"🌙 It\'s dark — turning on LED!"</span>);\n        <span class="fn">digitalWrite</span>(<span class="num">13</span>, HIGH);\n    } <span class="kw">else</span> {\n        <span class="fn">digitalWrite</span>(<span class="num">13</span>, LOW);\n    }\n    <span class="fn">delay</span>(<span class="num">500</span>);\n}',
+      fact: 'This exact "read light level, turn on LED if dark" logic is literally how automatic streetlights and outdoor security lights work in the real world — you\'ve just learned a genuinely deployed engineering pattern!',
+      history: 'raspi_2012',
+      quiz: { q: 'What is the key difference between digital and analog signals?', opts: ['Digital is always faster','Digital has only two states (on/off); analog has a continuous range of values','Analog only works at night','There is no real difference'], ans: 1 },
+      challenge: { t: 'Build an Auto-Light!', d: 'Using the code above as a base, change the threshold value and add a second LED that turns on only when it\'s VERY dark (lightLevel < 100), creating two brightness levels of response.' },
+    },
+    {
+      h: '📡 Sensors — Robots That Feel',
+      p: `Sensors give robots their senses: <strong>ultrasonic</strong> (distance, using sound echo timing), <strong>IR</strong> (obstacles, using infrared light), <strong>DHT11</strong> (temperature & humidity), <strong>PIR</strong> (motion), <strong>LDR</strong> (light, as seen above). Your code reads their values and makes decisions based on what the robot "feels."`,
+      code: '<span class="cm"># Raspberry Pi Python — Smart climate monitor</span>\n<span class="kw">import</span> time\n\n<span class="kw">def</span> <span class="fn">read_sensor</span>():\n    <span class="cm"># Real code: import Adafruit_DHT</span>\n    <span class="kw">return</span> <span class="num">28.5</span>, <span class="num">65.2</span>  <span class="cm"># temp, humidity</span>\n\n<span class="kw">while True</span>:\n    temp, hum = <span class="fn">read_sensor</span>()\n    <span class="fn">print</span>(<span class="str">f"🌡️ Temp: {temp}°C  💧 Hum: {hum}%"</span>)\n    <span class="kw">if</span>   temp > <span class="num">35</span>: <span class="fn">print</span>(<span class="str">"⚠️ OVERHEAT! Fan ON"</span>)\n    <span class="kw">elif</span> temp < <span class="num">10</span>: <span class="fn">print</span>(<span class="str">"🥶 Too cold! Heater ON"</span>)\n    <span class="kw">else</span>:           <span class="fn">print</span>(<span class="str">"✅ Climate: Perfect"</span>)\n    time.<span class="fn">sleep</span>(<span class="num">2</span>)',
+      fact: 'Tesla\'s Autopilot processes data from 8 cameras, 12 ultrasonic sensors, and forward radar — all simultaneously in real time. Every single self-driving decision is a "read sensor → decide" loop, exactly like this code, just vastly more sophisticated!',
+      history: null,
+      quiz: { q: 'What does an ultrasonic sensor measure?', opts: ['Temperature','Light level','Distance to objects, using sound echo timing','Sound volume'], ans: 2 },
+      challenge: { t: 'Smart Alarm!', d: 'Write Python code simulating a temperature monitor. Test 5 temperatures: if >30°C → "Fan ON", if <15°C → "Heater ON", else → "Climate Perfect ✅". Print all decisions.' },
+    },
+    {
+      h: '⚙️ Actuators — How Robots Take Action',
+      p: `Sensors let a robot perceive — <strong>actuators</strong> let it ACT. A motor spins wheels. A servo rotates to a precise angle (great for robot arms or steering). A relay switches high-power devices on and off safely. Understanding actuators completes the loop: sense the world, decide, then physically change something about it.`,
+      code: '<span class="cm">// Controlling a servo motor (Arduino)</span>\n#<span class="kw">include</span> &lt;Servo.h&gt;\nServo myServo;\n\n<span class="kw">void</span> <span class="fn">setup</span>() {\n    myServo.<span class="fn">attach</span>(<span class="num">9</span>);   <span class="cm">// servo connected to pin 9</span>\n}\n\n<span class="kw">void</span> <span class="fn">loop</span>() {\n    myServo.<span class="fn">write</span>(<span class="num">0</span>);    <span class="cm">// rotate to 0 degrees</span>\n    <span class="fn">delay</span>(<span class="num">1000</span>);\n    myServo.<span class="fn">write</span>(<span class="num">180</span>);  <span class="cm">// rotate to 180 degrees</span>\n    <span class="fn">delay</span>(<span class="num">1000</span>);\n}',
+      fact: 'Servo motors are precise enough that they\'re used in everything from robot arms in car factories (positioning within fractions of a millimetre) to the camera gimbals that keep drone footage perfectly smooth despite the drone shaking in flight.',
+      history: null,
+      quiz: { q: 'What is the role of an actuator in a robot, as opposed to a sensor?', opts: ['Actuators perceive the world; sensors act on it','Sensors perceive the world; actuators physically act on it (move, switch, rotate)','They do the exact same job','Actuators only work with light'], ans: 1 },
+      challenge: { t: 'Sweep & Sense!', d: 'Combine ideas: write pseudocode (plain English steps) for a robot that sweeps a servo-mounted distance sensor left to right, and stops sweeping when it detects an object closer than 10cm.' },
+    },
+    {
+      h: '🚗 Autonomous Navigation',
+      p: `Combining sensors + actuators + logic creates an <strong>autonomous robot</strong> — one that navigates without human control. This is the foundation of self-driving cars, drones, warehouse robots, and Mars rovers. You're building the same logic, just at a smaller and simpler scale!`,
+      code: '<span class="cm"># Complete autonomous navigation logic</span>\n<span class="kw">def</span> <span class="fn">navigate</span>(front_cm, left_cm, right_cm):\n    <span class="fn">print</span>(<span class="str">f"Sensors: F={front_cm} L={left_cm} R={right_cm}"</span>)\n\n    <span class="kw">if</span>   front_cm > <span class="num">30</span>:        <span class="fn">move_forward</span>(); <span class="fn">print</span>(<span class="str">"→ Forward"</span>)\n    <span class="kw">elif</span> right_cm > left_cm:   <span class="fn">turn_right</span>();  <span class="fn">print</span>(<span class="str">"→ Right"</span>)\n    <span class="kw">elif</span> left_cm > <span class="num">20</span>:        <span class="fn">turn_left</span>();   <span class="fn">print</span>(<span class="str">"→ Left"</span>)\n    <span class="kw">else</span>:\n        <span class="fn">reverse</span>()\n        <span class="fn">print</span>(<span class="str">"⚠️ Emergency Reverse!"</span>)',
+      fact: 'NASA\'s Perseverance Rover uses autonomous navigation on Mars! With a 20-minute communication delay to Earth, it MUST make all decisions itself. The core navigation is written in C and Python!',
+      history: null,
+      quiz: { q: 'What makes a robot "autonomous"?', opts: ['Remote control','Solar power','Making decisions from sensor data independently','Being very expensive'], ans: 2 },
+      challenge: { t: 'Simulate Navigation!', d: 'Create a Python function simulating 10 navigation decisions. Generate random sensor values (0–100cm) for front/left/right. Print robot\'s decision for each. Add "EMERGENCY STOP!" when all sensors < 15cm.' },
+    },
+    {
+      h: '🎯 Capstone: Design a Complete Smart Garden System',
+      p: `Let's combine sensors, actuators, and decision logic into a single complete IoT project: a smart garden that waters itself based on soil moisture, and alerts if temperature gets dangerous — a genuinely useful, buildable real-world device.`,
+      code: '<span class="cm"># Smart Garden Controller — full system logic</span>\n<span class="kw">import</span> time\n\n<span class="kw">def</span> <span class="fn">read_soil_moisture</span>():\n    <span class="kw">return</span> <span class="num">35</span>  <span class="cm"># simulated % (0=dry, 100=soaked)</span>\n\n<span class="kw">def</span> <span class="fn">read_temperature</span>():\n    <span class="kw">return</span> <span class="num">29</span>  <span class="cm"># simulated °C</span>\n\n<span class="kw">def</span> <span class="fn">water_pump</span>(on):\n    <span class="fn">print</span>(<span class="str">"💧 Pump ON"</span> <span class="kw">if</span> on <span class="kw">else</span> <span class="str">"Pump OFF"</span>)\n\n<span class="kw">def</span> <span class="fn">garden_loop</span>():\n    moisture = <span class="fn">read_soil_moisture</span>()\n    temp     = <span class="fn">read_temperature</span>()\n\n    <span class="kw">if</span> moisture < <span class="num">40</span>:\n        <span class="fn">water_pump</span>(<span class="kw">True</span>)\n    <span class="kw">else</span>:\n        <span class="fn">water_pump</span>(<span class="kw">False</span>)\n\n    <span class="kw">if</span> temp > <span class="num">35</span>:\n        <span class="fn">print</span>(<span class="str">"🚨 ALERT: Temperature too high for plants!"</span>)\n\n<span class="fn">garden_loop</span>()',
+      fact: 'Commercial smart agriculture systems using exactly this sense-decide-act pattern now manage millions of acres of farmland worldwide, reducing water usage by up to 30% compared to fixed watering schedules — real engineering with real environmental impact.',
+      history: null,
+      quiz: { q: 'In the smart garden capstone, what TWO sensor readings does the system base its decisions on?', opts: ['Light and sound','Soil moisture and temperature','GPS location and time','Battery level and weight'], ans: 1 },
+      challenge: { t: 'Add a Light Sensor!', d: 'Extend garden_loop() with a third input, read_light_level(), and add logic that turns on a grow-light if light_level is below a threshold you choose. Print the new decision.' },
+    },
+  ],
+};
